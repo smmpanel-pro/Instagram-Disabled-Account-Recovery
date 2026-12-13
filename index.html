@@ -15,9 +15,9 @@
       --accent-1: #f59e0b;
       --accent-2: #ec4899;
       --accent-3: #8b5cf6;
-      --error-bg: rgba(127, 29, 29, 0.25);
-      --error-border: #ef4444;
-      --error-text: #fca5a5;
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --success-border: #10b981;
+      --success-text: #6ee7b7;
     }
 
     * {
@@ -226,23 +226,71 @@
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .submit-btn:active {
       transform: scale(0.99);
     }
 
-    .error-box {
+    /* 1% to 100% Loading Box */
+    .loading-box {
       display: none;
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 18px;
+      padding: 16px;
       border-radius: 12px;
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error-text);
-      font-size: 13px;
-      line-height: 1.55;
+      background: #14141f;
+      border: 1px solid var(--border-color);
     }
 
-    .error-box.show {
+    .loading-box.show {
+      display: block;
+    }
+
+    .loading-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #222232;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+
+    /* Success Message Box */
+    .success-box {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .success-box.show {
       display: block;
     }
   </style>
@@ -310,22 +358,67 @@
         />
       </div>
 
-      <button type="submit" class="submit-btn">Submit</button>
+      <button type="submit" id="submitBtn" class="submit-btn">Submit</button>
     </form>
 
-    <div id="errorBox" class="error-box">
-      <strong>Wrong Transaction ID!</strong> Invalid Transaction ID or UTR entered. Please check the payment reference and try again.
+    <div id="loadingBox" class="loading-box">
+      <div class="loading-top">
+        <span>Recovering account...</span>
+        <span id="percentText">1%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="successBox" class="success-box">
+      Your Instagram is back
     </div>
   </div>
 
   <script>
     const form = document.getElementById("recoveryForm");
-    const errorBox = document.getElementById("errorBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const loadingBox = document.getElementById("loadingBox");
+    const percentText = document.getElementById("percentText");
+    const progressFill = document.getElementById("progressFill");
+    const successBox = document.getElementById("successBox");
+
+    let timer = null;
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      errorBox.classList.add("show");
-      errorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      if (timer) {
+        clearInterval(timer);
+      }
+
+      let current = 1;
+      const totalDurationMs = 10000; // 10 seconds
+      const steps = 100; // 1% to 100%
+      const intervalMs = totalDurationMs / steps; // 100ms per 1%
+
+      submitBtn.disabled = true;
+      successBox.classList.remove("show");
+      loadingBox.classList.add("show");
+      percentText.textContent = current + "%";
+      progressFill.style.width = current + "%";
+      loadingBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      timer = setInterval(function () {
+        current++;
+        percentText.textContent = current + "%";
+        progressFill.style.width = current + "%";
+
+        if (current >= 100) {
+          clearInterval(timer);
+          timer = null;
+          loadingBox.classList.remove("show");
+          successBox.classList.add("show");
+          submitBtn.disabled = false;
+          successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }, intervalMs);
     });
   </script>
 </body>
