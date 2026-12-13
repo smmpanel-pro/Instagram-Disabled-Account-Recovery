@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaRestore // Dark Terminal Demo</title>
+    <style>
+        :root {
+            --bg-dark: #090c10;
+            --card-dark: #11161d;
+            --card-border: #232c38;
+            --input-bg: #0d1117;
+            --input-border: #30363d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-neon: #00e5ff;
+            --accent-pink: #ff2a85;
+            --accent-red: #f85149;
+            --ig-gradient: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(221, 42, 123, 0.12), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0, 229, 255, 0.10), transparent 35%);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: var(--card-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 430px;
+            padding: 26px 22px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--ig-gradient);
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 8px;
+        }
+
+        .badge-live {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--accent-neon);
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-secondary);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-primary);
+            border-color: #586069;
+        }
+
+        .lang-btn.active {
+            background: var(--ig-gradient);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .logo-box {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 12px;
+            border-radius: 16px;
+            background: var(--ig-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 0 24px rgba(221, 42, 123, 0.35);
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.45;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 11px 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.12);
+        }
+
+        .qr-panel {
+            margin: 18px 0;
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--input-bg);
+            border: 1px dashed var(--input-border);
+        }
+
+        .fee-pill {
+            display: inline-block;
+            background: rgba(255, 42, 133, 0.14);
+            color: #ff6aa8;
+            border: 1px solid rgba(255, 42, 133, 0.3);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .qr-frame {
+            width: 156px;
+            height: 156px;
+            margin: 0 auto 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #161b22;
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .qr-caption {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: var(--ig-gradient);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+        }
+
+        .error-banner {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 9px;
+            background: rgba(248, 81, 73, 0.12);
+            border: 1px solid rgba(248, 81, 73, 0.45);
+            color: #ff7b72;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.45;
+            text-align: left;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            font-size: 10px;
+            color: #6e7681;
+            max-width: 430px;
+            text-align: center;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="top-bar">
+            <span class="badge-live" id="badge-text">● NODE v4.2</span>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn active" onclick="setLang('en', this)">EN</button>
+                <button type="button" class="lang-btn" onclick="setLang('bn', this)">বাংলা</button>
+                <button type="button" class="lang-btn" onclick="setLang('hi', this)">हिन्दी</button>
+            </div>
+        </div>
+
+        <div class="logo-box">IG</div>
+
+        <h1 id="title">Disabled Account Recovery Center</h1>
+        <p class="subtitle" id="subtitle">Enter your account details and payment reference to submit a recovery request.</p>
+
+        <form id="recovery-form" onsubmit="handleInstantError(event)">
+            <div class="form-group">
+                <label for="username" id="lbl-user">Instagram Username</label>
+                <input type="text" id="username" placeholder="@your_handle" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="password" id="lbl-pass">Last Remembered Password (Visual Demo Only)</label>
+                <!-- Password field is never stored, read, or transmitted -->
+                <input type="password" id="password" placeholder="••••••••••••" required autocomplete="off">
+            </div>
+
+            <div class="qr-panel">
+                <div class="fee-pill" id="fee-text">Processing Fee: ₹99</div>
+                <div class="qr-frame">
+                    <!-- Replace qr.png with your own local QR image -->
+                    <img src="qr.png" alt="QR Code Placeholder" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2200/svg%22 width=%22156%22 height=%22156%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23161b22%22/><text x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%238b949e%22 text-anchor=%22middle%22 dy=%22.3em%22>qr.png placeholder</text></svg>'">
+                </div>
+                <p class="qr-caption" id="qr-note">Scan the QR for the ₹99 demo fee and enter the Transaction ID below</p>
+            </div>
+
+            <div class="form-group">
+                <label for="txnid" id="lbl-txn">Transaction ID / UTR</label>
+                <input type="text" id="txnid" placeholder="e.g. 409812345678" required autocomplete="off" oninput="hideError()">
+            </div>
+
+            <!-- Submit button right below UTR box -->
+            <button type="submit" class="btn-submit" id="btn-submit">Submit</button>
+        </form>
+
+        <!-- Instant message shown immediately with no loading screen -->
+        <div id="error-box" class="error-banner hidden" role="alert"></div>
+    </div>
+
+    <footer class="disclaimer" id="disclaimer">
+        Prank Disclaimer: Fictional entertainment demo only. No passwords, data, or payments are collected, checked, or sent. Not affiliated with Instagram or Meta.
+    </footer>
+
+    <script>
+        const i18n = {
+            en: {
+                badge: "● NODE v4.2",
+                title: "Disabled Account Recovery Center",
+                subtitle: "Enter your account details and payment reference to submit a recovery request.",
+                lblUser: "Instagram Username",
+                lblPass: "Last Remembered Password (Visual Demo Only)",
+                feeText: "Processing Fee: ₹99",
+                qrNote: "Scan the QR for the ₹99 demo fee and enter the Transaction ID below",
+                lblTxn: "Transaction ID / UTR",
+                btnSubmit: "Submit",
+                wrongTxn: "Wrong Transaction ID! Invalid Transaction ID or UTR entered. Please check and try again. (Fictional prank demo — no real verification or payment.)",
+                disclaimer: "Prank Disclaimer: Fictional entertainment demo only. No passwords, data, or payments are collected, checked, or sent. Not affiliated with Instagram or Meta."
+            },
+            bn: {
+                badge: "● সার্ভার v4.2",
+                title: "অ্যাকাউন্ট রিকভারি সেন্টার",
+                subtitle: "আপনার ডিজেবল হয়ে যাওয়া ইনস্টাগ্রাম অ্যাকাউন্ট রিকভার করতে নিচের তথ্যগুলো দিন।",
+                lblUser: "ইনস্টাগ্রাম ইউজারনেম",
+                lblPass: "শেষ মনে থাকা পাসওয়ার্ড (শুধু ভিজ্যুয়াল ডেমো)",
+                feeText: "প্রসেসিং ফি: ₹৯৯",
+                qrNote: "₹৯৯ ডেমো ফির জন্য QR স্ক্যান করুন এবং নিচে Transaction ID / UTR নম্বর দিন",
+                lblTxn: "ট্রানজ্যাকশন আইডি / UTR",
+                btnSubmit: "Submit",
+                wrongTxn: "Wrong Transaction ID! ভুল ট্রানজ্যাকশন আইডি বা UTR দেওয়া হয়েছে। অনুগ্রহ করে আবার চেক করুন। (বন্ধুদের সাথে মজার জন্য কাল্পনিক প্র্যাঙ্ক ডেমো।)",
+                disclaimer: "প্র্যাঙ্ক ডিসক্লেইমার: এটি শুধুমাত্র বন্ধুদের সাথে মজার জন্য তৈরি একটি কাল্পনিক ডেমো। কোনো পাসওয়ার্ড, ডেটা বা পেমেন্ট সংগ্রহ, যাচাই বা পাঠানো হয় না। ইনস্টাগ্রামের সাথে এর কোনো সম্পর্ক নেই।"
+            },
+            hi: {
+                badge: "● सर्वर v4.2",
+                title: "डिसेबल्ड अकाउंट रिकवरी सेंटर",
+                subtitle: "अपना डिसेबल्ड इंस्टाग्राम अकाउंट रिकवर करने के लिए नीचे विवरण दर्ज करें।",
+                lblUser: "इंस्टाग्राम यूज़रनेम",
+                lblPass: "आखिरी याद रखा गया पासवर्ड (केवल विज़ुअल डेमो)",
+                feeText: "प्रोसेसिंग शुल्क: ₹99",
+                qrNote: "₹99 डेमो शुल्क के लिए QR स्कैन करें और नीचे Transaction ID दर्ज करें",
+                lblTxn: "ट्रांज़ैक्शन आईडी / UTR",
+                btnSubmit: "Submit",
+                wrongTxn: "Wrong Transaction ID! गलत Transaction ID या UTR दर्ज किया गया है। कृपया पुनः जांच करें। (केवल मनोरंजन के लिए काल्पनिक प्रैंक डेमो।)",
+                disclaimer: "प्रैंक अस्वीकरण: यह केवल मनोरंजन के लिए बना एक काल्पनिक डेमो है। कोई पासवर्ड, डेटा या भुगतान एकत्र, सत्यापित या भेजा नहीं जाता है। यह इंस्टाग्राम से संबद्ध नहीं है।"
+            }
+        };
+
+        let activeLang = "en";
+
+        function setLang(lang, btnEl) {
+            activeLang = lang;
+            document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+
+            const d = i18n[lang];
+            document.getElementById("badge-text").textContent = d.badge;
+            document.getElementById("title").textContent = d.title;
+            document.getElementById("subtitle").textContent = d.subtitle;
+            document.getElementById("lbl-user").textContent = d.lblUser;
+            document.getElementById("lbl-pass").textContent = d.lblPass;
+            document.getElementById("fee-text").textContent = d.feeText;
+            document.getElementById("qr-note").textContent = d.qrNote;
+            document.getElementById("lbl-txn").textContent = d.lblTxn;
+            document.getElementById("btn-submit").textContent = d.btnSubmit;
+            document.getElementById("disclaimer").textContent = d.disclaimer;
+
+            const errBox = document.getElementById("error-box");
+            if (!errBox.classList.contains("hidden")) {
+                errBox.textContent = d.wrongTxn;
+            }
+        }
+
+        function handleInstantError(e) {
+            e.preventDefault();
+
+            // Clear password field immediately without storing or reading it
+            document.getElementById("password").value = "";
+
+            // Show Wrong Transaction ID immediately with zero loading delay
+            const errBox = document.getElementById("error-box");
+            errBox.textContent = i18n[activeLang].wrongTxn;
+            errBox.classList.remove("hidden");
+        }
+
+        function hideError() {
+            document.getElementById("error-box").classList.add("hidden");
+        }
+    </script>
+</body>
+</html>
