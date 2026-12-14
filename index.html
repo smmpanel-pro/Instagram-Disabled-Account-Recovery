@@ -84,7 +84,6 @@
       color: var(--text-muted);
     }
 
-    /* Animated Multicolor Notice Banner */
     .multicolor-notice {
       text-align: center;
       margin: 14px 0 20px;
@@ -291,16 +290,9 @@
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
-      background: #1b1b27;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, #1b1730 0%, #2a1528 55%, #161622 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       cursor: pointer;
-    }
-
-    .yt-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .yt-top-bar {
@@ -309,10 +301,7 @@
       left: 0;
       right: 0;
       padding: 10px 12px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), transparent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
       pointer-events: none;
     }
 
@@ -324,6 +313,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: block;
     }
 
     .yt-play-btn {
@@ -347,4 +337,157 @@
       background: #e60000;
     }
 
-    .yt-play-btn
+    .yt-play-btn::before {
+      content: "";
+      margin-left: 4px;
+      border-style: solid;
+      border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent #ffffff;
+    }
+
+    .yt-bottom-link {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(15, 15, 20, 0.9);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .yt-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span>InstaRestore // Recovery Portal</span>
+      <span class="brand-tag">v2.4 Active</span>
+    </div>
+
+    <div class="header">
+      <h1>Disabled Account Recovery Center</h1>
+      <p>Enter your account details and payment reference to submit a recovery request.</p>
+    </div>
+
+    <div class="multicolor-notice">
+      <div class="multicolor-text">
+        Your Instagram ID will be recovered within 10 minutes.
+        <span class="bn">১০ মিনিটের মধ্যে আপনার ইনস্টাগ্রাম আইডি ফিরে আসবে।</span>
+      </div>
+    </div>
+
+    <form id="recoveryForm">
+      <div class="form-group">
+        <label for="username">Instagram Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Last Remembered Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter last remembered password"
+          required
+        />
+      </div>
+
+      <div class="qr-box">
+        <div class="fee-badge">Processing Fee: ₹99</div>
+        <div class="qr-image-wrap">
+          <img src="qr.png" alt="Payment QR Code" />
+        </div>
+        <p class="qr-caption">
+          Scan the QR code for the ₹99 processing fee and enter the Transaction ID below.
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label for="utr">Transaction ID / UTR</label>
+        <input
+          type="text"
+          id="utr"
+          name="utr"
+          placeholder="Enter 12-digit UTR / Transaction ID"
+          required
+        />
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+
+    <div id="errorBox" class="error-box">
+      <strong>Wrong Transaction ID!</strong> Invalid Transaction ID or UTR entered. Please check the payment reference and try again.
+    </div>
+
+    <div class="video-card">
+      <div class="video-card-header">
+        <span class="video-badge-icon">🎬</span>
+        <div class="video-card-title">
+          <span class="en">How to back Instagram id</span>
+          <span class="bn">কীভাবে ইনস্টাগ্রাম আইডি ফিরিয়ে আনবেন</span>
+        </div>
+      </div>
+
+      <div id="ytPlayerBox" class="yt-thumb-box" onclick="loadYouTubeVideo()">
+        <div class="yt-top-bar">
+          <span class="yt-top-title">How to back Instagram id</span>
+        </div>
+        <div class="yt-play-btn" aria-label="Play Video"></div>
+        <a
+          href="https://youtube.com/shorts/h_X0dcMBYWs?si=QsDsMxqnWCBy6YZ-"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="yt-bottom-link"
+          onclick="event.stopPropagation()"
+        >
+          Watch on YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("recoveryForm");
+    const errorBox = document.getElementById("errorBox");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorBox.classList.add("show");
+      errorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function loadYouTubeVideo() {
+      const box = document.getElementById("ytPlayerBox");
+      box.style.cursor = "default";
+      box.removeAttribute("onclick");
+      box.innerHTML = `
+        <iframe
+          class="yt-iframe"
+          src="https://www.youtube.com/embed/h_X0dcMBYWs?autoplay=1"
+          title="How to back Instagram id"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+  </script>
+</body>
+</html>
