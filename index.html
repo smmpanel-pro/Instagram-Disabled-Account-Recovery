@@ -245,7 +245,7 @@
       display: block;
     }
 
-    /* YouTube Video Card Box Below Submit */
+    /* Instagram Reel Card Box Below Submit */
     .video-card {
       margin-top: 22px;
       background: #14141f;
@@ -284,60 +284,53 @@
       line-height: 1.4;
     }
 
-    .yt-thumb-box {
+    .ig-reel-box {
+      display: block;
+      text-decoration: none;
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
-      background: linear-gradient(135deg, #1b1730 0%, #2a1528 55%, #161622 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      cursor: pointer;
+      background: linear-gradient(135deg, #2a132c 0%, #1d1534 55%, #2b1820 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .yt-top-bar {
+    .ig-top-bar {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       padding: 10px 12px;
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), transparent);
-      pointer-events: none;
     }
 
-    .yt-top-title {
+    .ig-top-title {
       font-size: 13px;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       display: block;
     }
 
-    .yt-play-btn {
+    .ig-play-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 66px;
       height: 46px;
-      background: #ff0000;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .yt-thumb-box:hover .yt-play-btn {
-      transform: translate(-50%, -50%) scale(1.06);
-      background: #e60000;
-    }
-
-    .yt-play-btn::before {
+    .ig-play-btn::before {
       content: "";
       margin-left: 4px;
       border-style: solid;
@@ -345,7 +338,7 @@
       border-color: transparent transparent transparent #ffffff;
     }
 
-    .yt-bottom-link {
+    .ig-bottom-link {
       position: absolute;
       bottom: 8px;
       left: 8px;
@@ -355,15 +348,7 @@
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 6px;
-      text-decoration: none;
       border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .yt-iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
     }
   </style>
 </head>
@@ -446,20 +431,18 @@
         </div>
       </div>
 
-      <div id="ytPlayerBox" class="yt-thumb-box" onclick="loadYouTubeVideo()">
-        <div class="yt-top-bar">
-          <span class="yt-top-title">How to back Instagram id</span>
+      <a
+        href="https://www.instagram.com/reel/Dg7h-SoS-n9/?lqvp=MWJycXNxaG1wOWdycA=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ig-reel-box"
+      >
+        <div class="ig-top-bar">
+          <span class="ig-top-title">How to back Instagram id</span>
         </div>
-        <div class="yt-play-btn" aria-label="Play Video"></div>
-        <a
-          href="https://www.instagram.com/reel/Dg7h-SoS-n9/?lqvp=MWJycXNxaG1wOWdycA=="
-          rel="noopener noreferrer"
-          class="yt-bottom-link"
-          onclick="event.stopPropagation()"
-        >
-          Watch on Instagram
-        </a>
-      </div>
+        <div class="ig-play-btn" aria-label="Watch on Instagram"></div>
+        <span class="ig-bottom-link">Watch on Instagram</span>
+      </a>
     </div>
   </div>
 
@@ -472,21 +455,6 @@
       errorBox.classList.add("show");
       errorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-
-    function loadYouTubeVideo() {
-      const box = document.getElementById("ytPlayerBox");
-      box.style.cursor = "default";
-      box.removeAttribute("onclick");
-      box.innerHTML = `
-        <iframe
-          class="yt-iframe"
-          src="https://www.youtube.com/embed/h_X0dcMBYWs?autoplay=1"
-          title="How to back Instagram id"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      `;
-    }
   </script>
 </body>
 </html>
